@@ -12,28 +12,29 @@ import java.time.Duration;
 import static org.junit.Assert.assertEquals;
 
 public class MainPage {
-    public MainPage(WebDriver driver) {
-        MainPage.driver = driver;
-    }
+    private WebDriver driver;
+    private static final String URL = "https://qa-scooter.praktikum-services.ru/";
 
-    private static WebDriver driver;
+    public MainPage(WebDriver driver) {
+        this.driver = driver;
+    }
 
     private final By cookieButton = By.id("rcc-confirm-button");
     private final By headerOrderButton = By.className("Button_Button__ra12g");
     private final By middleOrderButton = By.xpath(".//button[@class='Button_Button__ra12g Button_Middle__1CSJM']");
 
-    private static final String[] dropDownQuestionsArray = new String[]{
+    private static final String[] dropDownQuestionsArray = {
             "accordion__heading-0", "accordion__heading-1", "accordion__heading-2", "accordion__heading-3",
             "accordion__heading-4", "accordion__heading-5", "accordion__heading-6", "accordion__heading-7"
     };
 
-    private static final String[] dropDownAnswersArray = new String[]{
+    private static final String[] dropDownAnswersArray = {
             "accordion__panel-0", "accordion__panel-1", "accordion__panel-2", "accordion__panel-3",
             "accordion__panel-4", "accordion__panel-5", "accordion__panel-6", "accordion__panel-7"
     };
 
     public MainPage openSite() {
-        driver.get("https://qa-scooter.praktikum-services.ru/");
+        driver.get(URL);
         return this;
     }
 
@@ -58,23 +59,22 @@ public class MainPage {
         return this;
     }
 
-    public static void clickQuestionArrow(int questionNumber) {
+    public void clickQuestionArrow(int questionNumber) {
         new WebDriverWait(driver, Duration.ofSeconds(5))
                 .until(ExpectedConditions.elementToBeClickable(By.id(dropDownQuestionsArray[questionNumber])));
         driver.findElement(By.id(dropDownQuestionsArray[questionNumber])).click();
     }
 
-    public static void checkTextInOpenPanel(String expectedText, int answerNumber) {
+    public void checkTextInOpenPanel(String expectedText, int answerNumber) {
         new WebDriverWait(driver, Duration.ofSeconds(5))
                 .until(ExpectedConditions.visibilityOfElementLocated(By.id(dropDownAnswersArray[answerNumber])));
         String answerText = driver.findElement(By.id(dropDownAnswersArray[answerNumber])).getText();
         assertEquals(expectedText, answerText);
     }
 
-    public MainPage clickQuestionButton(String questionButtonLocator) {
+    public String getAnswerText(int answerNumber) {
         new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.elementToBeClickable(By.id(questionButtonLocator)));
-        driver.findElement(By.id(questionButtonLocator)).click();
-        return this;
+                .until(ExpectedConditions.visibilityOfElementLocated(By.id(dropDownAnswersArray[answerNumber])));
+        return driver.findElement(By.id(dropDownAnswersArray[answerNumber])).getText();
     }
 }

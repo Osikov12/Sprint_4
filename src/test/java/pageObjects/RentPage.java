@@ -14,8 +14,8 @@ public class RentPage {
     private final By checkBoxColourGreyDespair = By.id("grey");
     private final By commentField = By.xpath(".//input[@placeholder='Комментарий для курьера']");
     private final By orderButton = By.xpath(".//button[text()='Заказать']");
-    private final By orderButtonYes = By.xpath(".//button[text()='Да' and contains(@class, 'Button_Middle')]");
-    private final By modalOrderWindow = By.className("Order_ModalHeader__3FGrJ");
+    private final By orderButtonYes = By.xpath(".//button[text()='Да']");
+    private final By modalOrderWindow = By.xpath(".//div[contains(@class, 'Order_ModalHeader')]");
 
     public RentPage(WebDriver driver) {
         this.driver = driver;
